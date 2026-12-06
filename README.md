@@ -1,37 +1,32 @@
 # Artinerary
 
-Artinerary is a Django web application for exploring NYC public art installations. Users can browse art on an interactive map, search by location or artist, save favorites, and leave comments.
+<p align="center">
+  <img src="docs/img/cover.jpg" alt="Artinerary cover" width="560">
+</p>
 
-Main: 
-[![build status](https://app.travis-ci.com/gcivil-nyu-org/team1-wed-fall25.svg?token=2YAzE5PLqmscpsxcrmuV&branch=main)](https://app.travis-ci.com/gcivil-nyu-org/team1-wed-fall25.svg?token=2YAzE5PLqmscpsxcrmuV&branch=main)
+Artinerary is a Django web app for exploring NYC public art. Browse artworks on an interactive map, search by location or artist, save favorites, build itineraries and events around nearby art, and leave comments.
 
-<a href='https://coveralls.io/github/gcivil-nyu-org/team1-wed-fall25?branch=main'><img src='https://coveralls.io/repos/github/gcivil-nyu-org/team1-wed-fall25/badge.svg?branch=main&kill_cache=1' alt='Coverage Status' /></a>
+## Architecture
 
-Develop:
-[![build status](https://app.travis-ci.com/gcivil-nyu-org/team1-wed-fall25.svg?token=2YAzE5PLqmscpsxcrmuV&branch=develop)](https://app.travis-ci.com/gcivil-nyu-org/team1-wed-fall25.svg?token=2YAzE5PLqmscpsxcrmuV&branch=develop)
+<p align="center">
+  <img src="docs/img/architecture.png" alt="Artinerary architecture" width="820">
+</p>
 
-<a href='https://coveralls.io/github/gcivil-nyu-org/team1-wed-fall25?branch=develop'><img src='https://coveralls.io/repos/github/gcivil-nyu-org/team1-wed-fall25/badge.svg?branch=develop&kill_cache=1' alt='Coverage Status' /></a>
+The Django app serves the map, itineraries, events and chatbot. Sign-in goes through Google, data lives in Postgres (SQLite locally), media files in S3, and the chatbot uses Gemini.
 
+## Run locally
 
-## Testing
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
-Comprehensive unit tests are available in the `tests/` directory
+## Tests
 
-### Run Tests
 ```bash
 python manage.py test
+coverage run manage.py test && coverage report
 ```
 
-### Run Specific Tests
-```bash
-python manage.py test tests.test_loc_detail_models
-python manage.py test tests.test_loc_detail_views
-```
-
-### Generate Coverage Report
-```bash
-coverage run manage.py test
-coverage report
-```
-
-See `tests/README.md` for detailed testing documentation.
+See `tests/README.md` for details.
